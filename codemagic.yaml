@@ -1,0 +1,22 @@
+
+workflows:
+  gmi2027-android:
+    name: GMI 2027 - Meu Painel
+    max_build_duration: 60
+    instance_type: linux_x2
+
+    environment:
+      java: 17
+
+    scripts:
+      - name: Extrair projeto
+        script: |
+          unzip -o GMI2027_Projeto_Android.zip
+
+      - name: Compilar APK
+        script: |
+          cd GMI2027_Android
+          gradle assembleDebug
+
+    artifacts:
+      - GMI2027_Android/app/build/outputs/apk/debug/app-debug.apk
